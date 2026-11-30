@@ -32,6 +32,7 @@ const ENTRIES = [
   'api/office/knock-ping.js',
   'api/office/task-notify.js',
   'api/office/room-invite.js',
+  'api/office/usage.js',
   'api/team/invite.js',
   'api/auth/recover.js',
 ]
