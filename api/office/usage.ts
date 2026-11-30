@@ -39,8 +39,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const [membersR, reportsR, firstR, lastR, seenR] = await Promise.all([
     db.from('office_members').select('user_id, active, added_at'),
     db.from('office_reports').select('id', { count: 'exact', head: true }),
-    db.from('office_reports').select('created_at').order('created_at', { ascending: true }).limit(1),
-    db.from('office_reports').select('created_at').order('created_at', { ascending: false }).limit(1),
+    db.from('office_reports').select('submitted_at').order('submitted_at', { ascending: true }).limit(1),
+    db.from('office_reports').select('submitted_at').order('submitted_at', { ascending: false }).limit(1),
     db.from('office_presence').select('last_seen_at').order('last_seen_at', { ascending: false }).limit(1),
   ])
   const err = membersR.error ?? reportsR.error ?? firstR.error ?? lastR.error ?? seenR.error
@@ -60,8 +60,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({ error: 'Could not read the office.' })
   }
 
-  const first = (firstR.data as { created_at: string }[] | null)?.[0]?.created_at ?? null
-  const lastReport = (lastR.data as { created_at: string }[] | null)?.[0]?.created_at ?? null
+  const first = (firstR.data as { submitted_at: string }[] | null)?.[0]?.submitted_at ?? null
+  const lastReport = (lastR.data as { submitted_at: string }[] | null)?.[0]?.submitted_at ?? null
   const lastSeen = (seenR.data as { last_seen_at: string }[] | null)?.[0]?.last_seen_at ?? null
   const firstAdded = members.map((m) => m.added_at).sort()[0] ?? null
   const latest = (...xs: (string | null)[]) => xs.filter((x): x is string => !!x).sort().at(-1) ?? null
