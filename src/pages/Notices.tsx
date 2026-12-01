@@ -20,7 +20,7 @@ function NoticeCard({ n, canManage, onRemoved }: { n: Notice; canManage: boolean
   const showToast = useToastStore((s) => s.showToast)
   const fail = (e: Error) => showToast(e.message, 'error')
   const heading = useRef<HTMLHeadingElement>(null)
-  const team = (members ?? []).filter((m) => m.active)
+  const team = (members ?? []).filter((m) => m.active && !m.user?.deactivated_at)
   const author = team.find((m) => m.user_id === n.author)?.user?.full_name ?? 'Someone'
   const readers = new Set(n.reads.map((r) => r.user_id))
   const waiting = team.filter((m) => !readers.has(m.user_id))

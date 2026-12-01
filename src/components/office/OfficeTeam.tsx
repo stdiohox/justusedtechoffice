@@ -233,7 +233,6 @@ export function OfficeTeam({ settings, members }: { settings: OfficeSettings; me
                       <span className="flex items-center gap-2.5">
                         <Avatar name={m.user?.full_name ?? 'Former member'} userId={m.user_id} size="sm" />
                         {m.user?.full_name ?? 'Former member'}
-                        {m.user?.deactivated_at ? <span className="text-text-muted">(deactivated)</span> : null}
                       </span>
                     </td>
                     <td className="py-2 pr-4">

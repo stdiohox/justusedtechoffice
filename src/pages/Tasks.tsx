@@ -1217,7 +1217,7 @@ export function Tasks() {
   const nameOf = (id: string) => {
     if (!team) return '…'
     const p = team.find((x) => x.id === id)
-    return !p ? 'Former member' : p.deactivated_at ? `${p.full_name} (left)` : p.full_name
+    return p ? p.full_name : 'Former member'
   }
 
   if (isLoading) {

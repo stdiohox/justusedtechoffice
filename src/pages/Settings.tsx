@@ -315,13 +315,12 @@ function TeamTable({ titles }: { titles: boolean }) {
           </tr>
         </thead>
         <tbody>
-          {(team ?? []).map((m) => (
+          {(team ?? []).filter((m) => !m.deactivated_at).map((m) => (
             <tr key={m.id} className="hairline-b align-middle">
               <td className="py-2.5 pr-4 text-text-primary">
                 <span className="flex items-center gap-2.5">
                   <Avatar name={m.full_name} userId={m.id} size="sm" />
                   {m.full_name}
-                  {m.deactivated_at ? <span className="text-text-muted">(switched off)</span> : null}
                 </span>
               </td>
               <td className="py-2 pr-4 text-text-secondary">{m.email}</td>

@@ -107,7 +107,9 @@ export function TeamDay({
   const timeOf = (id: string): OfficeTimeDay | undefined => summary?.rows.find((t) => t.user_id === id)
   const notesOf = (id: string): OfficeDayNote[] => (notes?.rows ?? []).filter((n) => n.user_id === id)
 
-  const due = data?.roster.filter((r) => r.expected) ?? []
+  // Only the people passed in: switched-off people are left out by the caller.
+  const roster = (data?.roster ?? []).filter((r) => members.some((m) => m.user_id === r.user_id))
+  const due = roster.filter((r) => r.expected)
   const counts = REPORT_KINDS.map((k) => ({
     kind: k,
     filed: due.filter((r) => data?.reports.some((p) => p.user_id === r.user_id && p.kind === k)).length,
@@ -150,14 +152,14 @@ export function TeamDay({
         <Skeleton className="h-[160px]" />
       ) : isError ? (
         <EmptyState title="Could not load the reports" body={error instanceof Error ? error.message : 'Try again in a moment.'} />
-      ) : !data?.roster.length ? (
+      ) : !data || !roster.length ? (
         <EmptyState
           icon={<Users size={22} strokeWidth={1.5} />}
           title="Nobody is in the office yet"
           body="Add the team in the Team tab."
         />
       ) : (
-        data.roster.map((r) => {
+        roster.map((r) => {
           const reused = data.flags.filter((f) => f.user_id === r.user_id && f.flag === 'reused_proof')
           // A weekend report (0019): filed though nothing was due.
           const filedAny = data.reports.some((p) => p.user_id === r.user_id)

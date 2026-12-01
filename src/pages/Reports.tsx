@@ -63,7 +63,10 @@ function Manager({ settings, mine }: { settings: OfficeSettings; mine: boolean }
   const w = TABS.length > 4 ? 64 : 72
   const [tab, setTab] = useState<Tab>('day')
   const [date, setDate] = useState(() => officeDate(settings, new Date()))
-  const { data: members } = useOfficeMembers()
+  // Switched-off people (Settings) are gone from every list here; their past
+  // reports stay in the database.
+  const { data: everyone } = useOfficeMembers()
+  const members = everyone?.filter((m) => !m.user?.deactivated_at)
   useOfficeRealtime(true)
 
   return (

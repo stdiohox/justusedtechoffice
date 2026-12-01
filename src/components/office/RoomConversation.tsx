@@ -43,7 +43,7 @@ export function RoomConversation({ room, onLeft }: { room: Room; onLeft?: () => 
   const names = useMemo(() => new Map((members ?? []).map((m) => [m.user_id, m.user?.full_name ?? 'Someone'])), [members])
   const nameOf = (uid: string) => names.get(uid) ?? 'Someone'
   const inside = (occupants ?? []).filter((o) => o.room_id === room.id).map((o) => o.user_id)
-  const others = (members ?? []).filter((m) => m.active && !inside.includes(m.user_id))
+  const others = (members ?? []).filter((m) => m.active && !m.user?.deactivated_at && !inside.includes(m.user_id))
   const sent = (invites ?? []).filter((i) => i.from_user === me && i.room_id === room.id)
   /** The latest answer from this person, while it still means something. */
   const answer = (uid: string) => {

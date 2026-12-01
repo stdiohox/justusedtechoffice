@@ -28,7 +28,10 @@ export const teamKeys = {
   invites: () => ['profiles', 'invites'] as const,
 }
 
-/** Everyone, active and deactivated. Settings is the one place both belong. */
+/**
+ * Everyone, active and switched off. Switched-off people are left out of every
+ * list on screen; the rows are kept so old tasks and reports still have names.
+ */
 export function useTeam() {
   return useQuery({
     queryKey: teamKeys.team(),
